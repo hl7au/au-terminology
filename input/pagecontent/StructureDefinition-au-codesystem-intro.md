@@ -21,7 +21,7 @@ The following are supported usage scenarios for this profile:
 - `CodeSystem.url` **SHOULD** be in the HL7 Australia namespace `http://terminology.hl7.org.au/CodeSystem/`, which all current HL7 Australia code systems use. The final path segment need not match the resource id.
 - `CodeSystem.identifier:oid` **SHALL** carry the code system's OID, conforming to [AU OID Identifier](StructureDefinition-au-oid-identifier.html): `system` = `urn:ietf:rfc:3986` and `value` = `urn:oid:[OID]`. Other business identifiers **MAY** also be included.
 - `CodeSystem.status` is not fixed. A code system that is no longer recommended for use **MAY** be published as `retired`.
-- `CodeSystem.publisher` is fixed to "HL7 Australia" and `CodeSystem.experimental` to `false`. `CodeSystem.jurisdiction` **SHALL** include Australia (`urn:iso:std:iso:3166#AU`).
+- `CodeSystem.publisher` is fixed to "HL7 Australia" and `CodeSystem.experimental` to `false`. `CodeSystem.jurisdiction` **SHALL** include Australia (`urn:iso:std:iso:3166#AU`); additional jurisdictions, such as an Australian state or territory, are permitted.
 - `CodeSystem.valueSet`, the "all codes" value set, **MAY** be populated.
 - `CodeSystem.caseSensitive` **SHALL** be populated.
 - `CodeSystem.hierarchyMeaning` **SHOULD** be populated. It describes the meaning of the code system's hierarchy, and should be declared even when the code system has no nested concepts: declaring `is-a` makes `is-a` and `descendent-of` filters on the code system well-defined. All current HL7 Australia code systems that populate it use `is-a`.

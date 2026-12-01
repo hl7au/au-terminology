@@ -23,7 +23,7 @@ The following are supported usage scenarios for this profile:
 - `ValueSet.url` **SHOULD** be in the HL7 Australia namespace `http://terminology.hl7.org.au/ValueSet/`, which all current HL7 Australia value sets use. The final path segment need not match the resource id.
 - `ValueSet.identifier:oid` **SHALL** carry the value set's OID, conforming to [AU OID Identifier](StructureDefinition-au-oid-identifier.html): `system` = `urn:ietf:rfc:3986` and `value` = `urn:oid:[OID]`. Other business identifiers **MAY** also be included.
 - `ValueSet.status` is not fixed. A value set that is no longer recommended for use **MAY** be published as `retired`.
-- `ValueSet.publisher` is fixed to "HL7 Australia" and `ValueSet.experimental` to `false`. `ValueSet.jurisdiction` **SHALL** include Australia (`urn:iso:std:iso:3166#AU`).
+- `ValueSet.publisher` is fixed to "HL7 Australia" and `ValueSet.experimental` to `false`. `ValueSet.jurisdiction` **SHALL** include Australia (`urn:iso:std:iso:3166#AU`); additional jurisdictions, such as an Australian state or territory, are permitted.
 - `ValueSet.immutable`, `ValueSet.useContext`, `ValueSet.purpose`, `ValueSet.compose.lockedDate` and `ValueSet.compose.inactive` **MAY** be populated, but no current HL7 Australia value set uses them.
 
 <div class="stu-note" markdown="1">

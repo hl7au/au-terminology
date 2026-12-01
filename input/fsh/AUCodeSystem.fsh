@@ -72,9 +72,18 @@ practice already follows universally. Does not cover external-system stubs
 * date 1..1
 * contact 1..*
 * contact ^comment = "At least one contact is required; more than one is permitted."
-* jurisdiction 1..1
-* jurisdiction = urn:iso:std:iso:3166#AU
-* jurisdiction ^comment = "Must include Australia (urn:iso:std:iso:3166#AU). Additional jurisdiction codings are permitted."
+  // WG outcome 17 Nov 2026: Australia SHALL be one of the jurisdictions;
+  // additional jurisdictions (e.g. a state or territory) are permitted. An open
+  // slice, by pattern, requires the AU jurisdiction and allows others.
+* jurisdiction 1..*
+* jurisdiction ^slicing.discriminator.type = #pattern
+* jurisdiction ^slicing.discriminator.path = "$this"
+* jurisdiction ^slicing.rules = #open
+* jurisdiction ^slicing.description = "Slice for the Australian jurisdiction. Other jurisdictions are permitted."
+* jurisdiction ^comment = "Must include Australia (urn:iso:std:iso:3166#AU). Additional jurisdictions, such as an Australian state or territory, are permitted."
+* jurisdiction contains australia 1..1
+* jurisdiction[australia] = urn:iso:std:iso:3166#AU
+* jurisdiction[australia] ^short = "Australia"
 * copyright 1..1
 
 // -----------------------------------------------------------------------------
