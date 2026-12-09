@@ -64,6 +64,11 @@ already follows universally. FIRST CUT — for Work Group discussion.
 * publisher 1..1
 * publisher = "HL7 Australia" (exactly)
 * description 1..1
+  // WG decision 8 Dec 2026: purpose mandated alongside description.
+  // Measured: unused across all 30 AU value sets today, so each one needs a
+  // purpose written when it moves into this IG.
+* purpose 1..1
+* purpose ^comment = "Why this value set is needed. Mandated by the Terminology Work Group (8 December 2026)."
 * date 1..1
   // 23 of 30 carry one contact, 7 carry two — so 1..*, not 1..1.
 * contact 1..*
@@ -88,13 +93,21 @@ already follows universally. FIRST CUT — for Work Group discussion.
   // AU value sets are a definition; the terminology server expands at use time.
   // Verified: compose present 30/30, expansion present 0/30.
 * compose 1..1
+  // WG decision 8 Dec 2026: lockedDate forbidden (not used in practice).
+  // Unused across all 30 AU value sets today.
+* compose.lockedDate 0..0
 * expansion 0..0
 * expansion ^comment = "HL7 Australia value sets are definition-only. Obtain an expansion at the time of use from a terminology server, e.g. using $expand."
 
 // -----------------------------------------------------------------------------
 // NOT constrained here, and why
 // -----------------------------------------------------------------------------
-// immutable, useContext, purpose, compose.lockedDate, compose.inactive
+// immutable
+//   — permitted (WG decision 8 Dec 2026): a commitment that the logical
+//     definition will not change; changing it needs a new value set.
+// contained
+//   — permitted on value sets (unlike AU CodeSystem).
+// useContext, compose.inactive
 //   — available in R4, unused across all 30 AU value sets today.
 //
 // -----------------------------------------------------------------------------
