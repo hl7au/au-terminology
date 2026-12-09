@@ -34,6 +34,23 @@ practice already follows universally. Does not cover external-system stubs
 
 * ^status = #draft
 * ^experimental = false
+* obeys au-codesystem-1 and au-codesystem-2 and au-codesystem-3 and au-codesystem-4
+
+// -----------------------------------------------------------------------------
+// Resource-level restrictions — WG decisions 8 Dec 2026 (aligned with NCTS)
+// -----------------------------------------------------------------------------
+  // Contained resources are forbidden on code systems (still permitted on
+  // AU ValueSet). Modifier extensions are forbidden at every level; nested
+  // concepts are covered by au-codesystem-4.
+* contained 0..0
+* modifierExtension 0..0
+* filter.modifierExtension 0..0
+* property.modifierExtension 0..0
+* concept.modifierExtension 0..0
+* concept.designation.modifierExtension 0..0
+* concept.property.modifierExtension 0..0
+  // implicitRules: WG intent is to allow only cross-version use. PENDING the
+  // exact rule; left at base cardinality until it is confirmed.
 
 // -----------------------------------------------------------------------------
 // Identity
@@ -96,6 +113,13 @@ practice already follows universally. Does not cover external-system stubs
 * count 1..1
 * count ^comment = "The total number of concepts in the code system, including nested concepts."
 * concept 1..*
+  // WG decision 8 Dec 2026: every concept, including nested ones, has a display
+  // and a definition (au-codesystem-1), and every designation has a use
+  // (au-codesystem-3). The cardinalities below document the rule at the top
+  // level; the invariants enforce it for nested concepts too.
+* concept.display 1..1
+* concept.definition 1..1
+* concept.designation.use 1..1
 
 // -----------------------------------------------------------------------------
 // Deliberately left OPEN — Work Group decisions
@@ -109,17 +133,22 @@ practice already follows universally. Does not cover external-system stubs
 * valueSet 0..1
 * valueSet ^comment = "Whether this element should be mandatory, and whether it should be required to refer to a published value set, are open Work Group questions."
 
-  // SHOULD be populated (guidance, not cardinality): mandating it would fail
-  // 14/17 existing code systems. Declaring is-a without nested concepts is
-  // legitimate — the element describes the code system's hierarchy semantics,
-  // not whether this instance enumerates nesting. Measured: 3/17 populated, all #is-a.
+  // WG decision 8 Dec 2026: REQUIRED when the code system expresses a hierarchy,
+  // by nesting concepts or by parent/child property values (au-codesystem-2).
+  // Otherwise SHOULD be populated: declaring is-a without nesting is legitimate,
+  // since absence of nesting does not mean absence of hierarchy.
+  // Measured before this rule: 3/17 populated, all #is-a.
 * hierarchyMeaning 0..1
-* hierarchyMeaning ^comment = "Should be populated, including for code systems with no nested concepts. Declaring is-a makes is-a and descendent-of filters well-defined."
+* hierarchyMeaning ^comment = "Required when concepts are nested or carry parent or child properties. Otherwise should be populated, including for code systems with no nested concepts. Declaring is-a makes is-a and descendent-of filters well-defined."
 
 // -----------------------------------------------------------------------------
 // NOT constrained here, and why
 // -----------------------------------------------------------------------------
-// useContext, purpose, supplements, filter, property
+// supplements
+//   — out of scope for this version: this profile covers complete code
+//     systems only (content = #complete). Supplements were discussed on
+//     8 Dec 2026; no supplement profile is planned at this point.
+// useContext, purpose, filter, property
 //   — available in R4, unused across all 17 AU code systems today.
 // versionNeeded, compositional
 //   — false on all 17, but that is the meaningful default; not worth pinning.
@@ -141,3 +170,27 @@ practice already follows universally. Does not cover external-system stubs
 // Option 2 / Option 3 governance extensions: see the foot of AUValueSet.fsh.
 // -----------------------------------------------------------------------------
 
+
+// -----------------------------------------------------------------------------
+// Invariants
+// -----------------------------------------------------------------------------
+
+Invariant:   au-codesystem-1
+Description: "Every concept, including nested concepts, SHALL have a display and a definition"
+Expression:  "concept.repeat(concept).all(display.exists() and definition.exists())"
+Severity:    #error
+
+Invariant:   au-codesystem-2
+Description: "hierarchyMeaning SHALL be present if any concept is nested, or any concept has a parent or child property"
+Expression:  "(concept.concept.exists() or concept.repeat(concept).property.where(code = 'parent' or code = 'child').exists()) implies hierarchyMeaning.exists()"
+Severity:    #error
+
+Invariant:   au-codesystem-3
+Description: "Every designation, including on nested concepts, SHALL have a use"
+Expression:  "concept.repeat(concept).designation.all(use.exists())"
+Severity:    #error
+
+Invariant:   au-codesystem-4
+Description: "No concept, including nested concepts, nor any of their designations or properties, SHALL have a modifier extension"
+Expression:  "concept.repeat(concept).select(modifierExtension | designation.modifierExtension | property.modifierExtension).empty()"
+Severity:    #error
