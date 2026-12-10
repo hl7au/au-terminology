@@ -22,6 +22,7 @@ An identifier whose value is an ISO object identifier (OID), expressed as a URI
 
 * ^status = #draft
 * ^experimental = false
+* ^extension[http://hl7.org/fhir/StructureDefinition/structuredefinition-wg].valueCode = #au-tx
 * obeys au-oid-identifier-0
 * system 1..1
 * system = "urn:ietf:rfc:3986" (exactly)
