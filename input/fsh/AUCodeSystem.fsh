@@ -38,13 +38,14 @@ practice already follows universally. Does not cover external-system stubs
 * obeys au-codesystem-1 and au-codesystem-2 and au-codesystem-3 and au-codesystem-4
 
 // -----------------------------------------------------------------------------
-// Ownership — the owning HL7 (or HL7 affiliate) work group, e.g. #au-tx.
+// Ownership — the lead owning HL7 (or HL7 affiliate) work group, e.g. #au-tx.
+// The extension is 0..1 by definition, so co-owners go in the artefact registry.
 // Bound (required) to http://hl7.org/fhir/ValueSet/hl7-work-group in the FHIR
 // extensions pack, which includes THO's hl7-affiliate code system (au-*).
 // -----------------------------------------------------------------------------
 * extension contains http://hl7.org/fhir/StructureDefinition/structuredefinition-wg named workgroup 1..1
-* extension[workgroup] ^short = "Owning work group"
-* extension[workgroup] ^comment = "The HL7 work group or HL7 affiliate work group responsible for this artefact (e.g. au-tx, au-core, au-ereq)."
+* extension[workgroup] ^short = "Lead owning work group"
+* extension[workgroup] ^comment = "The lead HL7 work group or HL7 affiliate work group responsible for this artefact (e.g. au-tx, au-core, au-ereq). The extension allows only one value; where an artefact has more than one owning work group, the others are recorded in the HL7 Australia terminology artefact registry."
 
 // -----------------------------------------------------------------------------
 // Resource-level restrictions — WG decisions 8 Dec 2026 (aligned with NCTS)
