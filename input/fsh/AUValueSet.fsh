@@ -29,6 +29,16 @@ already follows universally. FIRST CUT — for Work Group discussion.
 
 * ^status = #draft
 * ^experimental = false
+* ^extension[http://hl7.org/fhir/StructureDefinition/structuredefinition-wg].valueCode = #au-tx
+
+// -----------------------------------------------------------------------------
+// Ownership — the owning HL7 (or HL7 affiliate) work group, e.g. #au-tx.
+// Bound (required) to http://hl7.org/fhir/ValueSet/hl7-work-group in the FHIR
+// extensions pack, which includes THO's hl7-affiliate code system (au-*).
+// -----------------------------------------------------------------------------
+* extension contains http://hl7.org/fhir/StructureDefinition/structuredefinition-wg named workgroup 1..1
+* extension[workgroup] ^short = "Owning work group"
+* extension[workgroup] ^comment = "The HL7 work group or HL7 affiliate work group responsible for this artefact (e.g. au-tx, au-core, au-ereq)."
 
 // -----------------------------------------------------------------------------
 // Identity
