@@ -60,8 +60,8 @@ practice already follows universally. Does not cover external-system stubs
 * concept.modifierExtension 0..0
 * concept.designation.modifierExtension 0..0
 * concept.property.modifierExtension 0..0
-  // implicitRules: WG intent is to allow only cross-version use. PENDING the
-  // exact rule; left at base cardinality until it is confirmed.
+  // implicitRules: permitted (left at base cardinality). The WG discussed
+  // limiting it to cross-version use, but no testable rule was identified.
 
 // -----------------------------------------------------------------------------
 // Identity
