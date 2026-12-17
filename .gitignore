@@ -12,3 +12,8 @@ txCache/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Shell and batch scripts
+#####################
+*.sh
+*.bat
